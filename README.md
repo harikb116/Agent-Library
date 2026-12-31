@@ -54,3 +54,7 @@ unless you add `--force`; it lists such files instead.
 
 Early. The two agents were tried on small web apps, up to a finished project setup but not through building the new app. Large repositories and
 mobile apps are covered by the instructions but untested. Read what the agents produce before you build on it.
+
+## License
+
+[MIT](LICENSE)
