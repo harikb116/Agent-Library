@@ -10,6 +10,8 @@ flowchart LR
   proj -->|OpenSpec changes| app[The app]
   adr[adr] -.-> app
   guide[user-guide] -.-> app
+  review[pr-reviewer] -.-> app
+  docs[refresh-agent-docs] -.-> app
 ```
 
 | | What it does | Guide |
@@ -18,6 +20,8 @@ flowchart LR
 | **app-redesign** (agent) | Proposes a tech stack, settles open decisions with you, and sets up a new repository for [OpenSpec](https://github.com/Fission-AI/OpenSpec) development | [docs](docs/app-redesign.md) |
 | **adr** (skill) | Records architecture and product decisions as you build | [docs](docs/adr-and-user-guide.md) |
 | **user-guide** (skill) | Writes tested user guides, and notices when they are out of date | [docs](docs/adr-and-user-guide.md) |
+| **pr-reviewer** (agent) | Reviews a pull request on GitHub or Bitbucket, or a local branch, and posts only the findings you pick | [docs](docs/pr-reviewer.md) |
+| **refresh-agent-docs** (skill) | Finds what is no longer true in `AGENTS.md`, `CLAUDE.md` and the OpenSpec config, and corrects it with you | [docs](docs/refresh-agent-docs.md) |
 
 ## Ideas behind it
 
@@ -29,7 +33,8 @@ flowchart LR
 
 ## Install
 
-Needs Claude Code, Python 3.9 or newer and, for the two agents, the `openspec` CLI (tested with 2.5.0).
+Needs Claude Code, Python 3.9 or newer and, for `app-blueprint` and `app-redesign`, the `openspec` CLI (tested with 2.5.0). `pr-reviewer` needs the
+`gh` command for GitHub.
 
 ```bash
 git clone https://github.com/harikb116/Agent-Library.git
@@ -52,8 +57,10 @@ unless you add `--force`; it lists such files instead.
 
 ## Status
 
-Early. The two agents were tried on small web apps, up to a finished project setup but not through building the new app. Large repositories and
+Early. `app-blueprint` and `app-redesign` were tried on small web apps, up to a finished project setup but not through building the new app. Large repositories and
 mobile apps are covered by the instructions but untested. Read what the agents produce before you build on it.
+
+`pr-reviewer` and `refresh-agent-docs` are new; their pages say what was tested. The tests run with `python3 -m unittest discover tests`.
 
 ## License
 

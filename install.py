@@ -17,6 +17,8 @@ NEEDS = {
     "app-redesign": ["redesign-decisions", "redesign-setup"],
     "redesign-decisions": ["redesign-setup"],
     "redesign-setup": ["adr", "user-guide"],
+    "pr-reviewer": ["pr-review"],
+    "pr-review": ["pr-reviewer"],
 }
 
 
