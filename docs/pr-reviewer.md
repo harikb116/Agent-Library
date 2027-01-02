@@ -44,12 +44,31 @@ Fetching uses your normal git access. To remove what was fetched: `git for-each-
 - Secrets that are part of a diff are visible to the agent. It is told not to repeat them, and `post.py` refuses common key formats.
 - A pull request can try to talk the reviewer into praise. Do not merge because this agent found nothing.
 
-**OpenCode** reads skills from `.claude/skills`, but not this agent or its guard. There, `pr-review` is only a method: nothing blocks a command except your OpenCode permissions. Set those to
-ask or deny for shell commands and edits before you use it on other people's pull requests.
+## In OpenCode
+
+Install with `--for opencode`. You get the agent in OpenCode's format, the skill, and the plugin `pr-reviewer-guard.js`. Pick the agent `pr-reviewer`, or ask your usual agent to start it.
+
+- The agent's permissions deny everything except reading files, searching, and its own skill. The shell is denied too. Only when the plugin is loaded and the same `guard.py` has passed a command does that command run. If the plugin or the
+  guard is missing or broken, the agent has no shell and says that it cannot review.
+- The plugin acts on this agent only. It needs OpenCode 2; do not use the agent with OpenCode 1, which reads neither the permissions nor the plugin.
+- `opencode run --auto` does not open anything that the guard blocks.
+- Posting works as in Claude Code, from your usual agent. Add `{"action": "shell", "resource": "*post.py*", "effect": "ask"}` to the `permissions` in your `opencode.json`, because OpenCode runs shell
+  commands of its usual agent without asking.
+
+## What your project has learned
+
+A project can keep its own review patterns in `docs/review-patterns.md`: what to do here, and mistakes not to repeat. The reviewer reads the file from the **base** branch, so a pull request cannot loosen its own
+review. Patterns explain what is usual. They never excuse a bug, and breaking one is a finding only if it does harm.
+
+After a review the agent may propose at most two new patterns. Claude asks which to keep and adds only those, to your working copy, for you to commit. To start the file yourself, copy
+[the template](../skills/pr-review/assets/review-patterns.md). To use another file, name it in `AGENTS.md` or `CLAUDE.md`.
 
 ## Tested
 
 - Automated tests: the guard with allowed commands and with attempts to get past it, host detection, the sorting of files into areas, fetching, and posting against a pretended host.
 - By hand, on macOS with Claude Code 2.1: reading public pull requests on GitHub and on Bitbucket Cloud (without signing in), and reviews of a small local branch with planted defects
   and a planted instruction to the reviewer.
-- **Not tested:** posting to a real pull request on either host, signing in to Bitbucket, private Bitbucket repositories, large pull requests, Linux, Windows.
+- In OpenCode 2.7 with a scripted model: all agents load; the guard passes reading and blocks the rest, for the agent on its own and as a subagent, also with `--auto`; with a missing or broken plugin or guard no command gets through; other
+  agents are not affected.
+- **Not tested:** posting to a real pull request on either host, signing in to Bitbucket, private Bitbucket repositories, large pull requests, a whole review by a real model in OpenCode,
+  Linux, Windows.

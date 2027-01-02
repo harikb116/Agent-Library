@@ -1,6 +1,6 @@
 # Agent Library
 
-Agents and skills for [Claude Code](https://code.claude.com/docs) that take an app from a quick MVP to a project that is ready
+Agents and skills for [Claude Code](https://code.claude.com/docs) and [OpenCode](https://opencode.ai/docs) that take an app from a quick MVP to a project that is ready
 for production work, without losing what the MVP already got right.
 
 ```mermaid
@@ -33,7 +33,7 @@ flowchart LR
 
 ## Install
 
-Needs Claude Code, Python 3.9 or newer and, for `app-blueprint` and `app-redesign`, the `openspec` CLI (tested with 2.5.0). `pr-reviewer` needs the
+Needs Claude Code or OpenCode 2, Python 3.9 or newer and, for `app-blueprint` and `app-redesign`, the `openspec` CLI (tested with 2.5.0). `pr-reviewer` needs the
 `gh` command for GitHub.
 
 ```bash
@@ -42,9 +42,12 @@ cd Agent-Library
 python3 install.py ~/Projects/my-app            # everything, into one project
 python3 install.py --global                     # or for all your projects
 python3 install.py ~/Projects/my-app --only adr user-guide
+python3 install.py ~/Projects/my-app --for opencode   # or --for both
 ```
 
-Then start a new Claude Code session and ask for what you need, for example "Use the app-blueprint agent on this app".
+Then start a new session and ask for what you need, for example "Use the app-blueprint agent on this app".
+
+For OpenCode the installer writes the agents in its format to `.opencode/`, or `~/.config/opencode/` with `--global`, from the same files. OpenCode 1 is not supported.
 
 To update, pull and run the same command again. The installer never replaces a file that differs from this library
 unless you add `--force`; it lists such files instead.

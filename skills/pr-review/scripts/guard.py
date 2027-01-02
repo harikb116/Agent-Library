@@ -94,10 +94,12 @@ def check_git(args):
         raise Blocked("git without a command")
     name, rest = args[0], args[1:]
     if name.startswith("-"):
-        raise Blocked(f"git {name} is not allowed before or instead of a command. This guard is running; the scripts are in {SCRIPTS}")
+        raise Blocked(f"git {name} before the command; run git in the project folder without it")
     if name not in GIT:
         raise Blocked(f"git {name} is not on the read-only list ({', '.join(sorted(GIT))}). "
                       "To get the branches of a pull request use: pr.py fetch NUMBER")
+    if rest == ["--guard-check"]:
+        raise Blocked(f"this is the check, and the guard is running. The scripts are in {SCRIPTS}")
     options = True
     for arg in rest:
         if options and arg == "--":

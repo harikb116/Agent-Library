@@ -51,8 +51,8 @@ class Guard(unittest.TestCase):
     def test_everything_else_is_blocked(self):
         pr_py = f"python3 {SCRIPTS}/pr.py"
         for command in (
-            "git --version",  # the agent uses this one to find out whether the guard runs
-            "", " ", "git", "ls", "cat README.md",
+            "git status --guard-check",  # the agent uses this one to find out whether the guard runs
+            "", " ", "git", "git --version", "ls", "cat README.md",
             # writing with git
             "git push", "git commit -m x", "git checkout main", "git fetch origin", "git branch -D x", "git tag x", "git stash", "git config x y",
             "git -C /tmp push", "git -C . status", "git --git-dir=/tmp/x log", "git -c alias.diff='!rm x' diff", "git -c core.pager=x log",

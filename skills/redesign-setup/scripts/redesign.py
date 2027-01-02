@@ -232,6 +232,11 @@ def start(args):
              ".claude/agents/change-reviewer.md": read(ASSETS / "change-reviewer.md"),
              "docs/guides/README.md": guides,
              ".gitignore": ".env\n.env.*\n!.env.example\n.DS_Store\n.claude/settings.local.json\n"}
+    if {"opencode", "all"} & set(args.tools.split(",")):
+        _, head, body = read(ASSETS / "change-reviewer.md").split("---\n", 2)
+        about = next(line for line in head.splitlines() if line.startswith("description:"))
+        rules = '  - {action: edit, resource: "*", effect: deny}\n  - {action: subagent, resource: "*", effect: deny}\n'
+        files[".opencode/agents/change-reviewer.md"] = f"---\n{about}\nmode: all\npermissions:\n{rules}---\n{body}"
     for name, text in files.items():
         if (project / name).exists():
             print(f"kept the existing {name}")

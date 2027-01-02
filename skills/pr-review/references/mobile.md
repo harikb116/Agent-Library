@@ -10,6 +10,7 @@ Native and cross-platform apps. What is special here: an installed version canno
 
 **Network**
 - No connection, a connection that drops halfway, a captive portal: does the person learn what happened, and is their work kept?
+- Are only those requests repeated that may be, with a limit and a growing pause?
 - Is something sent twice when the app retries or is reopened?
 - Does the server still serve the versions people have installed? Does this version cope with fields it does not know?
 

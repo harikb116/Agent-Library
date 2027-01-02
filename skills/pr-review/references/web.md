@@ -12,6 +12,9 @@ components, caching and routing differ between versions. Check what you are not 
 - Can an older answer arrive after a newer one and replace it?
 - Are timers, listeners, subscriptions and requests stopped when the component goes away?
 - Is the same fact kept in two places that can disagree? Is a cache cleared after a change, and when another person signs in?
+- Is something that should live long, such as a client, a cache or a connection, created again on each render?
+- Does a cached request also change state on the side? That part does not run when the answer comes from the cache.
+- Is a warning about effects or hooks switched off for a whole file instead of one line with a reason?
 - Do list keys stay with their items when the list is sorted or filtered?
 - With server rendering: is the first render the same on both sides, and does one visitor's data stay out of the next one's page?
 
